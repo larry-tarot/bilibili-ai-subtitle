@@ -585,6 +585,7 @@ run_asr_fallback() {
     local audio_log="$TMP_DIR/download_audio.log"
     info "启动 ASR fallback：下载音频..."
     if "$YTDLP_BIN" -x --audio-format m4a --audio-quality 0 --no-playlist \
+        --http-chunk-size 512K \
         "${COOKIE_ARGS[@]}" \
         -o "$TMP_DIR/audio.%(ext)s" \
         "$VIDEO_URL" >"$audio_log" 2>&1; then
