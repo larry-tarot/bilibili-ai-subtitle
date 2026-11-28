@@ -16,7 +16,7 @@ LANG_PRIORITY="zh,en,ja,es,ar,pt,ko,de,fr"
 COOKIE_FILE=""
 BROWSER_COOKIES=""
 AUTO_BROWSER_COOKIES=1
-AUTO_BROWSERS="chrome,chromium,edge,safari,firefox"
+AUTO_BROWSERS="chromium:/root/.hermes/bilibili-profile,chrome,chromium,edge,safari,firefox"
 OUTPUT_FORMAT="txt"
 WITH_TIMESTAMPS=0
 KEEP_SRT=0
@@ -252,7 +252,7 @@ try_auto_cookies_for_info() {
     for browser in "${browser_list[@]}"; do
         trimmed="$(trim_spaces "$browser")"
         [ -n "$trimmed" ] || continue
-        err_file="$TMP_DIR/info_${trimmed}.err"
+        err_file="$TMP_DIR/info_$(printf '%s' "$trimmed" | tr -c 'A-Za-z0-9._-' _).err"
         info "无 Cookie 获取失败，尝试浏览器 Cookie：$trimmed"
         if output="$("$YTDLP_BIN" --dump-single-json --cookies-from-browser "$trimmed" "$VIDEO_URL" 2>"$err_file")"; then
             VIDEO_INFO="$output"
